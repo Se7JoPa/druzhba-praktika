@@ -1,0 +1,13 @@
+{
+  "name": "druzhba-praktika",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["api", "app"],
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "db:migrate": "node --env-file-if-exists=.env api/migrate.cjs",
+    "dev:api": "npm run build --workspace api && node --env-file-if-exists=.env --watch api/dist/main.js",
+    "dev:app": "npm run dev --workspace app",
+    "build": "npm run build --workspaces"
+  }
+}
