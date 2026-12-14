@@ -281,9 +281,9 @@ async function submit() {
             </label>
             <q-input v-model="draft.comment" outlined dense label="Комментарий" type="textarea" autogrow maxlength="500" />
           </template>
-          <label v-else class="inventory-field">Товар *
-            <select v-model="draft.product_id" aria-label="Товар *" required>
-              <option :value="null" disabled>Выберите товар</option>
+          <label v-else class="inventory-field">Продукт *
+            <select v-model="draft.product_id" aria-label="Продукт *" required>
+              <option :value="null" disabled>Выберите продукт</option>
               <option v-for="item in products" :key="item.id" :value="item.id">{{ item.name }} ({{ item.sku }})</option>
             </select>
           </label>
