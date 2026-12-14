@@ -69,6 +69,16 @@ export class DictionariesService {
         }
       }
 
+      const usage = {
+        categories: 'SELECT 1 FROM products WHERE category_id = $1 AND deleted_at IS NULL LIMIT 1',
+        units: 'SELECT 1 FROM products WHERE unit_id = $1 AND deleted_at IS NULL LIMIT 1',
+        warehouses: `SELECT 1 FROM stock_movements WHERE deleted_at IS NULL
+          AND (from_warehouse_id = $1 OR to_warehouse_id = $1) LIMIT 1`,
+      };
+      if ((await connection.query(usage[dictionary], [id])).rowCount) {
+        throw new ConflictException('Запись используется в действующих товарах или складских операциях.');
+      }
+
       const result = await connection.query(
         `UPDATE ${dictionary} SET deleted_at = now(), updated_at = now()
          WHERE id = $1 AND deleted_at IS NULL`, [id],
@@ -111,24 +121,13 @@ export class DictionariesService {
   }
 
   private async write<T>(dictionary: Dictionary, change: (client: PoolClient) => Promise<T>) {
-    const connection = await this.db.connect();
     try {
-      await connection.query('BEGIN');
-      if (dictionary === 'categories') {
-        // Проверка и изменение дерева выполняются последовательно в пределах одной базы.
-        await connection.query('SELECT pg_advisory_xact_lock(511, 1)');
-      }
-      const result = await change(connection);
-      await connection.query('COMMIT');
-      return result;
+      return await this.db.write(change);
     } catch (error) {
-      await connection.query('ROLLBACK');
       if (typeof error === 'object' && error !== null && 'code' in error && error.code === '23505') {
         throw new ConflictException(dictionaryConfig(dictionary).duplicateMessage);
       }
       throw error;
-    } finally {
-      connection.release();
     }
   }
 }

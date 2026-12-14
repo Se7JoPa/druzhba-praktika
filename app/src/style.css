@@ -192,3 +192,26 @@ tbody tr:hover { background: #f8fbfb; }
   .search { flex-grow: 1; }
   thead th, tbody th, tbody td { padding-inline: 11px; }
 }
+
+.navigation + .navigation { margin-top: 21px; }
+.inventory-tools { margin-left: auto; }
+.inventory-field { display: grid; gap: 5px; font-size: 13px; font-weight: 600; }
+.inventory-field select, .inventory-field input {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 9px;
+  border: 1px solid #adb9c4;
+  border-radius: 7px;
+  color: #17283b;
+  background: #fff;
+}
+.inventory-field small { color: #546477; font-weight: 400; }
+.history-card { width: min(660px, 100%); }
+.history-card .table-scroll { border: 1px solid var(--border); border-radius: 8px; }
+.history-card table { min-width: 360px; }
+.history-more { padding: 12px 16px; }
+.inventory-download { text-decoration: none; }
+@media (max-width: 640px) {
+  .navigation + .navigation { margin-top: 4px; }
+  .inventory-tools { margin-left: 0; }
+}
