@@ -30,7 +30,7 @@ onUnmounted(() => window.removeEventListener('hashchange', syncPage));
     <aside class="sidebar">
       <a class="brand" href="#warehouses">
         <span class="brand-mark"><Boxes :size="24" aria-hidden="true" /></span>
-        <span>Учёт товаров</span>
+        <span>Учёт продуктов</span>
       </a>
 
       <nav v-for="group in groups" :key="group.title" class="navigation" :aria-label="group.title">
